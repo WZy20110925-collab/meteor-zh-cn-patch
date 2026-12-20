@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 /**
  * 将 meteor-client 的 Module 字段在构造时翻译为中文。
- * 通过 Mixin @Shadow 直接访问 Module 的 public 字段 name 和 description，
+ * 通过 Mixin @Shadow @Mutable 直接访问 Module 的 public final 字段 name 和 description，
  * 在构造方法尾部将硬编码的英文名称替换为简体中文。
  * 这与 Meteor-I18n-Support 的做法保持一致。
  */
@@ -27,6 +27,9 @@ public class ModuleMixin {
 
 	@Inject(at = @At("TAIL"), method = "<init>")
 	private void onConstruct(CallbackInfo info) {
+		if (!Translator.isInitialized()) {
+			return;
+		}
 		String originalName = name;
 		String nameKey = "Module.Meteor." + originalName.toLowerCase().replace(' ', '-');
 		String translatedName = Translator.translate(nameKey);
