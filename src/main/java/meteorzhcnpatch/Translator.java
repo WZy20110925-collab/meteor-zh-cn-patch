@@ -39,7 +39,7 @@ public final class Translator {
 	/**
 	 * 加载指定语言的翻译文件。当前仅支持 zh_cn（简体中文）。
 	 */
-	public static void loadLanguageeCode) {
+	public static void loadLanguaageCode) {
 		if (initialized) {
 			return;
 		}
