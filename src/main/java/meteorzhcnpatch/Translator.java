@@ -3,9 +3,6 @@ package meteorzhcnpatch;
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
-import meteordevelopment.meteorclient.settings.Setting;
-import meteordevelopment.meteorclient.systems.modules.Module;
-import meteordevelopment.meteorclient.systems.modules.Modules;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -14,7 +11,6 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 
 /**
@@ -26,15 +22,14 @@ import java.util.Map;
  * - zh_cn.json 存放对应的简体中文翻译
  * - 翻译键采用 Module.Meteor.<模块名> 和 Setting.Meteor.<设置名> 等命名空间
  *
- * 重要：由于 meteor-client 的 Module 和 Setting 实例可能在 Translator.init()
- * 之前就已构建完成，因此提供 translateAll() 方法主动遍历所有已加载的
- * 模块和设置来应用翻译。
+ * Translator 只负责加载语言包和查询翻译，不直接操作 Module/Setting 字段。
+ * 字段修改由 ModuleMixin / SettingMixin 在构造时通过 @Shadow @Mutable 完成。
  */
 public final class Translator {
 	private static final Logger LOGGER = LoggerFactory.getLogger("meteor-zh-cn-patch");
 	private static final Gson GSON = new Gson();
 
-	private static final Map<String, String> TRANSLATIONS = new HashMap<>();
+	private static Map<String, String> TRANSLATIONS = new HashMap<>();
 	private static boolean initialized = false;
 
 	private Translator() {
@@ -44,7 +39,7 @@ public final class Translator {
 	/**
 	 * 加载指定语言的翻译文件。当前仅支持 zh_cn（简体中文）。
 	 */
-	public static void loadLanguage(String languageCode) {
+	public static void loadLanguaageCode) {
 		if (initialized) {
 			return;
 		}
@@ -87,80 +82,10 @@ public final class Translator {
 	}
 
 	/**
-	 * 翻译 Module 的名称和描述字段。
-	 * 直接访问 Module 的 public 字段 name 和 description。
+	 * 判断翻译系统是否已初始化（语言包已加载）。
 	 */
-	public static void translateModule(Module module) {
-		if (!initialized) {
-			return;
-		}
-		String originalName = module.getName();
-		String nameKey = "Module.Meteor." + originalName.toLowerCase().replace(' ', '-');
-		String translatedName = translate(nameKey);
-		if (!translatedName.equals(nameKey)) {
-			module.name = translatedName;
-		}
-
-		String descKey = nameKey + ".Description";
-		String translatedDesc = translate(descKey);
-		if (!translatedDesc.equals(descKey) && !translatedDesc.isEmpty()) {
-			module.description = translatedDesc;
-		}
-	}
-
-	/**
-	 * 翻译 Setting 的名称和描述字段。
-	 * 直接访问 Setting 的 public 字段 name 和 description。
-	 */
-	public static void translateSetting(Setting<?> setting) {
-		if (!initialized) {
-			return;
-		}
-		String originalName = setting.name;
-		String nameKey = "Setting.Meteor." + originalName.toLowerCase().replace(' ', '-');
-		String translatedName = translate(nameKey);
-		if (!translatedName.equals(nameKey)) {
-			setting.name = translatedName;
-		}
-
-		String descKey = nameKey + ".Description";
-		String translatedDesc = translate(descKey);
-		if (!translatedDesc.equals(descKey) && !translatedDesc.isEmpty()) {
-			setting.description = translatedDesc;
-		}
-	}
-
-	/**
-	 * 遍历所有已加载的 Module 及其 Setting，应用中文翻译。
-	 * 这是解决“Translator.init() 在模块构造后才调用”导致的翻译不生效问题的关键。
-	 */
-	public static void translateAll() {
-		if (!initialized) {
-			return;
-		}
-
-		// 翻译所有模块及其内部设置
-		List<Module> allModules = Modules.getAll();
-		int moduleCount = 0;
-		int settingCount = 0;
-
-		for (Module module : allModules) {
-			translateModule(module);
-			moduleCount++;
-
-			// 翻译该模块的所有 settings
-			try {
-				List<Setting<?>> moduleSettings = module.settings;
-				for (Setting<?> setting : moduleSettings) {
-					translateSetting(setting);
-					settingCount++;
-				}
-			} catch (Exception e) {
-				LOGGER.debug("无法获取模块 {} 的设置: {}", module.getName(), e.getMessage());
-			}
-		}
-
-		LOGGER.info("已翻译 {} 个模块，{} 个设置", moduleCount, settingCount);
+	public static boolean isInitialized() {
+		return initialized;
 	}
 
 	/**
