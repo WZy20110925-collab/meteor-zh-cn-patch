@@ -1,0 +1,15 @@
+{
+	"required": true,
+	"package": "meteorzhcnpatch.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"mixins": [
+		"ModuleMixin",
+		"SettingMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"overwrites": {
+		"requireAnnotations": true
+	}
+}

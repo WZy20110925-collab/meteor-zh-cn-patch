@@ -1,0 +1,39 @@
+{
+	"schemaVersion": 1,
+	"id": "meteor-zh-cn-patch",
+	"version": "${version}",
+	"name": "Meteor 中文汉化补丁",
+	"description": "为 meteor-client 提供全面的简体中文汉化，包含模块、设置、GUI 界面的完整翻译。基于 Meteor-I18n-Support 的现有功能，通过 Mixin 运行时翻译 meteor-client 的硬编码英文字符串。",
+	"authors": [
+		"DSH-Go"
+	],
+	"contact": {
+		"homepage": "https://fabricmc.net/",
+		"sources": "https://github.com/FabricMC/fabric-example-mod"
+	},
+	"license": "CC0-1.0",
+	"icon": "assets/meteor-zh-cn-patch/textures/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"meteorzhcnpatch.MeteorZhCnPatch"
+		],
+		"client": [
+			"meteorzhcnpatch.client.MeteorZhCnPatchClient"
+		]
+	},
+	"mixins": [
+		"meteor-zh-cn-patch.mixins.json",
+		{
+			"config": "meteor-zh-cn-patch.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~1.21.11",
+		"java": ">=21",
+		"fabric-api": "*",
+		"meteor-client": "*"
+	}
+}

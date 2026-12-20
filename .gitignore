@@ -1,0 +1,19 @@
+*.iml
+.gradle
+/build
+out
+**/src/main/generated/**/*.java
+
+# LWJGL
+ natives-windows.jar
+ natives-linux.jar
+ natives-macos.jar
+
+# IntelliJ
+.idea/
+*.iws
+*.ipr
+
+# OS
+.DS_Store
+Thumbs.db
