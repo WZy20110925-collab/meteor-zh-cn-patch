@@ -37,6 +37,7 @@ public class SettingMixin {
 		String originalName = name;
 		String nameKey = "Setting.Meteor." + originalName.toLowerCase().replace(' ', '-');
 		String translatedName = Translator.translate(nameKey);
+		System.out.println("SettingMixin: name=" + originalName + " nameKey=" + nameKey + " translated=" + translatedName);
 		if (!translatedName.equals(nameKey) && !translatedName.isEmpty()) {
 			title = translatedName;
 		}
