@@ -36,15 +36,15 @@ public class ModuleMixin {
 
 	@Inject(at = @At("TAIL"), method = "<init>(Lmeteordevelopment/meteorclient/systems/modules/Category;Ljava/lang/String;Ljava/lang/String;)V")
 	private void onConstruct(CallbackInfo info) {
-		MeteorZhCnPatch.LOGGER.info("ModuleMixin.onConstruct called for: " + name);
+		System.out.println("ModuleMixin.onConstruct called for: " + name);
 		if (!Translator.isInitialized()) {
-			MeteorZhCnPatch.LOGGER.warn("Translator not initialized!");
+			System.out.println("Translator not initialized!");
 			return;
 		}
 		String originalName = name;
 		String nameKey = "Module.Meteor." + originalName.toLowerCase().replace(' ', '-');
 		String translatedName = Translator.translate(nameKey);
-		MeteorZhCnPatch.LOGGER.info("  nameKey=" + nameKey + " translatedName=" + translatedName);
+		System.out.println("  nameKey=" + nameKey + " translatedName=" + translatedName);
 		if (!translatedName.equals(nameKey)) {
 			name = translatedName;
 			title = translatedName;
