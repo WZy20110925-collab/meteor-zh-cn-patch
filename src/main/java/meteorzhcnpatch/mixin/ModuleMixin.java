@@ -44,6 +44,7 @@ public class ModuleMixin {
 		String originalName = name;
 		String nameKey = "Module.Meteor." + originalName.toLowerCase().replace(' ', '-');
 		String translatedName = Translator.translate(nameKey);
+		MeteorZhCnPatch.LOGGER.info("  nameKey=" + nameKey + " translatedName=" + translatedName);
 		if (!translatedName.equals(nameKey)) {
 			name = translatedName;
 			title = translatedName;
