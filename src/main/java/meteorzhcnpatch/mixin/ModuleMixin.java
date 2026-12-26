@@ -18,10 +18,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  */
 @Mixin(Module.class)
 public class ModuleMixin {
-	static {
-		System.out.println("ModuleMixin class loaded!");
-	}
-	
 	@Shadow
 	@Mutable
 	public String name;
@@ -36,17 +32,13 @@ public class ModuleMixin {
 
 	@Inject(at = @At("TAIL"), method = "<init>(Lmeteordevelopment/meteorclient/systems/modules/Category;Ljava/lang/String;Ljava/lang/String;)V")
 	private void onConstruct(CallbackInfo info) {
-		System.out.println("ModuleMixin.onConstruct called for: " + name);
 		if (!Translator.isInitialized()) {
-			System.out.println("Translator not initialized!");
 			return;
 		}
 		String originalName = name;
 		String nameKey = "Module.Meteor." + originalName.toLowerCase().replace(' ', '-');
 		String translatedName = Translator.translate(nameKey);
-		System.out.println("  nameKey=" + nameKey + " translatedName=" + translatedName);
 		if (!translatedName.equals(nameKey)) {
-			name = translatedName;
 			title = translatedName;
 		}
 
