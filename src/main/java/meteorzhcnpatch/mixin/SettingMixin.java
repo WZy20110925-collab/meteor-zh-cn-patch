@@ -29,7 +29,7 @@ public class SettingMixin {
 	@Mutable
 	public String description;
 
-	@Inject(at = @At("TAIL"), method = "<init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Object;Ljava/util/function/Consumer;Ljava/util/function/Consumer;Lmeteordevelopment/meteorclient/settings/IVisible;)V")
+	@Inject(at = @At("RETURN"), method = "<init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Object;Ljava/util/function/Consumer;Ljava/util/function/Consumer;Lmeteordevelopment/meteorclient/settings/IVisible;)V")
 	private void onConstruct(CallbackInfo info) {
 		if (!Translator.isInitialized()) {
 			return;
