@@ -36,7 +36,7 @@ public class ModuleMixin {
 			return;
 		}
 		String originalName = name;
-		String nameKey = "Module.Meteor." + originalName.toLowerCase().replace(' ', '-');
+		String nameKey = "Module.Meteor." + originalName.replace(' ', '-');
 		String translatedName = Translator.translate(nameKey);
 		if (!translatedName.equals(nameKey) && !translatedName.isEmpty()) {
 			title = translatedName;
