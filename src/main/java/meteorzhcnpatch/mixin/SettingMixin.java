@@ -23,6 +23,10 @@ public class SettingMixin {
 
 	@Shadow
 	@Mutable
+	public String title;
+
+	@Shadow
+	@Mutable
 	public String description;
 
 	@Inject(at = @At("TAIL"), method = "<init>")
@@ -35,6 +39,7 @@ public class SettingMixin {
 		String translatedName = Translator.translate(nameKey);
 		if (!translatedName.equals(nameKey)) {
 			name = translatedName;
+			title = translatedName;
 		}
 
 		String descKey = nameKey + ".Description";
