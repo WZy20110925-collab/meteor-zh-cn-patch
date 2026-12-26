@@ -40,7 +40,7 @@ public class SettingMixin {
 		System.out.println("SettingMixin: name=" + originalName + " title_before=" + title + " nameKey=" + nameKey + " translated=" + translatedName);
 		if (!translatedName.equals(nameKey) && !translatedName.isEmpty()) {
 			title = translatedName;
-			System.out.println("SettingMixin: title set to=" + title);
+			System.out.println("SettingMixin: title set to=" + title + " (readback=" + title + ")");
 		}
 
 		String descKey = nameKey + ".Description";
