@@ -11,5 +11,6 @@ public class MeteorZhCnPatch implements ModInitializer {
 	@Override
 	public void onInitialize() {
 		LOGGER.info("Meteor 中文汉化补丁已加载 - 准备为 meteor-client 提供简体中文翻译");
+		Translator.init();
 	}
 }
