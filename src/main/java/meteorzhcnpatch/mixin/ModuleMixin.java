@@ -1,6 +1,7 @@
 package meteorzhcnpatch.mixin;
 
 import meteorzhcnpatch.Translator;
+import meteorzhcnpatch.MeteorZhCnPatch;
 import meteordevelopment.meteorclient.systems.modules.Module;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Mutable;
@@ -31,7 +32,9 @@ public class ModuleMixin {
 
 	@Inject(at = @At("TAIL"), method = "<init>")
 	private void onConstruct(CallbackInfo info) {
+		MeteorZhCnPatch.LOGGER.info("ModuleMixin.onConstruct called for: " + name);
 		if (!Translator.isInitialized()) {
+			MeteorZhCnPatch.LOGGER.warn("Translator not initialized!");
 			return;
 		}
 		String originalName = name;
