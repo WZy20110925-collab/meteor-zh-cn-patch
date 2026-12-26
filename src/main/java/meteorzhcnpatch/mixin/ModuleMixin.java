@@ -34,7 +34,7 @@ public class ModuleMixin {
 	@Mutable
 	public String description;
 
-	@Inject(at = @At("TAIL"), method = "<init>")
+	@Inject(at = @At("TAIL"), method = "<init>(Lmeteordevelopment/meteorclient/systems/modules/Category;Ljava/lang/String;Ljava/lang/String;)V")
 	private void onConstruct(CallbackInfo info) {
 		MeteorZhCnPatch.LOGGER.info("ModuleMixin.onConstruct called for: " + name);
 		if (!Translator.isInitialized()) {
