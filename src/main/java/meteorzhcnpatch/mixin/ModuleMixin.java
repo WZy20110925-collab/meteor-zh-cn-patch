@@ -18,6 +18,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  */
 @Mixin(Module.class)
 public class ModuleMixin {
+	static {
+		System.out.println("ModuleMixin class loaded!");
+	}
+	
 	@Shadow
 	@Mutable
 	public String name;
